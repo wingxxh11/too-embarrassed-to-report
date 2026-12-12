@@ -154,6 +154,13 @@ def main():
     # W must beat the incumbent with zero criterion losses and a
     # first difference at C2, the incumbent's first weak criterion.
     winner = CANDIDATES[0]
+    # Revision cycle 2 (post-duel): pin the exact shipped length.
+    # CAP-44 blind duel W-vs-INC, 32 duels per judge, seed 1300207:
+    # judge A 32/32 and judge B 32/32, Wilson LB 0.8928 both,
+    # verdict REPLACE. The duel is necessary, not sufficient: A2
+    # also swept its duel before collapsing, so the substantive
+    # delta is the side flip plus a named cause of user silence.
+    assert len(winner["text"]) == 135
     assert all(w >= i for w, i in zip(winner["c"], INCUMBENT["c"]))
     first_diff = next(
         i for i, (w, inc) in enumerate(zip(winner["c"], INCUMBENT["c"]))
